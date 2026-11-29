@@ -54,6 +54,23 @@
     width: 100%;
     max-width: 700px;
     margin-top:20px;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-image-content:hover {
+    transform: perspective(900px) rotateY(-3deg) rotateX(2deg) scale(1.02);
+}
+
+.hero-image-content::after {
+    content: "";
+    position: absolute;
+    width: 38%;
+    height: 180%;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+    transform: translateX(-250%) rotate(18deg);
+    animation: heroShine 5.5s ease-in-out infinite;
 }
 
 .main-image {
@@ -98,6 +115,30 @@
     font-size: 1.5rem;
     transition: all 0.3s ease;
     padding: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -30%;
+    width: 24%;
+    height: 200%;
+    transform: rotate(25deg);
+    background: rgba(255, 255, 255, 0.38);
+    filter: blur(2px);
+    transition: left 0.65s ease;
+}
+
+.btn:hover::after {
+    left: 115%;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 12px 28px rgba(71, 98, 155, 0.24);
 }
 
 .btn-products {
@@ -169,6 +210,11 @@
             0 0 30px #16094a,
             0 0 50px #160f48;
     }
+}
+
+@keyframes heroShine {
+    0%, 62% { transform: translateX(-250%) rotate(18deg); }
+    82%, 100% { transform: translateX(250%) rotate(18deg); }
 }
 
 

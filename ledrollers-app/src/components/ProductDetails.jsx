@@ -21,6 +21,11 @@ export default function ProductDetails() {
     ? ["30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40"]
     : [];
 
+  const formatSizeOption = (size) => {
+    const insoleLength = product?.sizeChart?.[String(size)];
+    return insoleLength ? `${size} номер — ${insoleLength} см` : `${size} номер`;
+  };
+
   const scrollToImage = (index) => {
     setCurrentImage(index);
     if (sliderRef.current) {
@@ -355,7 +360,7 @@ export default function ProductDetails() {
               >
                 <option value="">-- Изберете размер (стелка в см.) --</option>
                 {sizeOptions.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                  <option key={s} value={formatSizeOption(s)}>{formatSizeOption(s)}</option>
                 ))}
               </select>
               {errors.size && (

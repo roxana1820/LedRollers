@@ -10,9 +10,15 @@ const FeaturedProducts = () => {
     const navigate = useNavigate();
 
     const orderedProducts = (() => {
-        const skate = products.find(p => p.id === 10);
-        if (!skate) return products;
-        return [skate, ...products.filter(p => p.id !== 10)];
+        const priorityIds = [11, 12, 10];
+        const priorityProducts = priorityIds
+            .map(id => products.find(product => product.id === id))
+            .filter(Boolean);
+
+        return [
+            ...priorityProducts,
+            ...products.filter(product => !priorityIds.includes(product.id))
+        ];
     })();
 
     useEffect(() => {
