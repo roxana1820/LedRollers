@@ -24,6 +24,36 @@ function App() {
 
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
 
+  React.useEffect(() => {
+    const observeElements = () => {
+      const elements = document.querySelectorAll('.benefit-item, .gallery-item, .featured-products-card, .product-card, .hero-text-content, .hero-visual-side');
+      elements.forEach((element, index) => {
+        if (element.classList.contains('scroll-reveal-ready')) return;
+        element.classList.add('scroll-reveal-ready');
+        element.style.setProperty('--scroll-delay', `${Math.min(index % 6, 5) * 90}ms`);
+        observer.observe(element);
+      });
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('scroll-reveal-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+
+    observeElements();
+    const mutationObserver = new MutationObserver(observeElements);
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
+  }, []);
+
   return (
     <Router>
       <ScrollToTop/>

@@ -97,10 +97,14 @@ export default function Products({ categoryFilter }) {
               <Link
                 to={`/product/${product.id}`}
                 key={product.id}
-                className="product-card"
+                className={`product-card ${product.id === 11 || product.id === 12 ? 'soft-new-product' : ''}`}
                 style={{ '--i': index }}
               >
-                {product.isNew && <span className="badge">Ново</span>}
+                {product.badge ? (
+                  <span className="badge bestseller-badge">{product.badge}</span>
+                ) : product.isNew ? (
+                  <span className="badge">Ново</span>
+                ) : null}
 
                 <img src={product.images[0]} alt={product.name} />
 

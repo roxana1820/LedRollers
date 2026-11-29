@@ -184,7 +184,7 @@ export default function ProductDetails() {
                   key={index}
                   src={img}
                   alt={`${product.name} ${index}`}
-                  className="details-image"
+                  className={`details-image ${product.id === 11 || product.id === 12 ? 'soft-new-detail-image' : ''}`}
                 />
               ))}
             </div>
@@ -198,7 +198,7 @@ export default function ProductDetails() {
                 key={index}
                 src={img}
                 alt="thumb"
-                className={`thumbnail ${currentImage === index ? "active" : ""}`}
+                className={`thumbnail ${currentImage === index ? "active" : ""} ${product.id === 11 || product.id === 12 ? "soft-new-detail-image" : ""}`}
                 onClick={() => scrollToImage(index)}
               />
             ))}
@@ -426,7 +426,20 @@ export default function ProductDetails() {
           {showSuccess && (
             <div className="success-overlay">
               <div className="success-modal">
-                <h2>✅ Поръчката е изпратена успешно!</h2>
+                <div className="success-confetti" aria-hidden="true">
+                  {Array.from({ length: 24 }, (_, index) => (
+                    <span
+                      key={index}
+                      style={{
+                        '--confetti-x': `${(index * 37) % 100}%`,
+                        '--confetti-delay': `${(index % 8) * 0.08}s`,
+                        '--confetti-color': ['#ff4d8d', '#ffd166', '#06d6a0', '#4cc9f0', '#9b5de5'][index % 5]
+                      }}
+                    />
+                  ))}
+                </div>
+                <div className="success-check">✓</div>
+                <h2>Поръчката е изпратена успешно!</h2>
                 <p>Ще се свържем с вас възможно най-скоро.</p>
                 <button className="about-ctaBtn"
                   onClick={() => setShowSuccess(false)}

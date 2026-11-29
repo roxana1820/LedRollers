@@ -178,6 +178,17 @@
   50% { transform: scale(1.07); }
 }
 
+.bestseller-badge {
+  background: linear-gradient(135deg, #7c2cff, #ff4da6) !important;
+  box-shadow: 0 8px 20px rgba(124, 44, 255, 0.32);
+  letter-spacing: 0.2px;
+  animation: bestsellerPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes bestsellerPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(124, 44, 255, 0.32); }
+  50% { transform: scale(1.06); box-shadow: 0 10px 26px rgba(255, 77, 166, 0.48); }
+}
 
 @media (max-width: 599px) {
   .product-grid {
@@ -237,4 +248,13 @@
   .models-heading {
     font-size: 34px;
   }
+}
+
+.soft-new-product img {
+  filter: saturate(0.72) contrast(0.94) brightness(1.04);
+  transition: filter 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.soft-new-product:hover img {
+  filter: saturate(0.78) contrast(0.96) brightness(1.04);
 }

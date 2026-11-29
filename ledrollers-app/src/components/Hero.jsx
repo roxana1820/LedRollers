@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import "../styles/Hero.css";
-import heroImage from "../assets/light_up_shoes.png";
+import heroImage from "../assets/new3.png";
 
 const Hero = () => {
     return (

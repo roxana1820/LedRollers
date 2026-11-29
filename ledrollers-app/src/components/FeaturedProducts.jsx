@@ -89,14 +89,18 @@ const FeaturedProducts = () => {
                     <div className="featured-products-track">
                         {orderedProducts.map((product) => (
                             <div
-                                className="featured-products-card"
+                                className={`featured-products-card ${product.id === 11 || product.id === 12 ? 'soft-new-product' : ''}`}
                                 key={product.id}
                                 onClick={() => navigate(`/product/${product.id}`)}
                                 style={{ 
                                     flex: `0 0 calc(${100 / visible}% - ${(16 * (visible - 1)) / visible}px)` 
                                 }}
                             >
-                                {product.isNew && <span className="featured-products-badge">Ново</span>}
+                                {product.badge ? (
+                                    <span className="featured-products-badge bestseller-badge">{product.badge}</span>
+                                ) : product.isNew ? (
+                                    <span className="featured-products-badge">Ново</span>
+                                ) : null}
                                 <div className="featured-products-image-wrapper">
                                     <img src={product.images[0]} alt={product.name} />
                                 </div>
